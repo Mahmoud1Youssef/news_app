@@ -7,6 +7,7 @@ ThemeData lightTheme = ThemeData(
   brightness: Brightness.light,
   colorScheme: ColorScheme.light(),
   scaffoldBackgroundColor: Color(0xFFF5F5F5),
+  primaryColor: LightColors.primaryColor,
   // appBarTheme: AppBarTheme(
   //   backgroundColor: Color(0xFFF6F7F9),
   //   iconTheme: IconThemeData(color: Color(0xFF161F1B)),
@@ -142,7 +143,7 @@ ThemeData lightTheme = ThemeData(
     type: BottomNavigationBarType.fixed,
     selectedItemColor: LightColors.primaryColor,
     unselectedItemColor: Color(0xFF363636),
-    showUnselectedLabels: true
+    showUnselectedLabels: true,
   ),
   // // splashFactory: NoSplash.splashFactory,
   // popupMenuTheme: PopupMenuThemeData(

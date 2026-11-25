@@ -1,19 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:news_app/core/widgets/custom_text_form_field.dart';
+import 'package:news_app/features/auth/register_screen.dart';
 
-class LoginScreen extends StatefulWidget {
+class LoginScreen extends StatelessWidget {
   LoginScreen({super.key});
 
-  @override
-  State<LoginScreen> createState() => _LoginScreenState();
-}
+  final TextEditingController emailController = TextEditingController();
 
-class _LoginScreenState extends State<LoginScreen> {
-  TextEditingController emailController = TextEditingController();
-
-  TextEditingController passwordController = TextEditingController();
-
-  bool isVisible = false;
+  final TextEditingController passwordController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -43,7 +37,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   fontWeight: FontWeight(700),
                 ),
               ),
-              SizedBox(height: 16),
+              SizedBox(height: 24),
               CustomTextFormField(
                 title: 'Email',
                 hint: 'usama@gmail.com',
@@ -53,17 +47,49 @@ class _LoginScreenState extends State<LoginScreen> {
               CustomTextFormField(
                 title: 'Password',
                 hint: '*************',
-                suffix: IconButton(
-                  onPressed: () {
-                    setState(() {
-                      isVisible = !isVisible;
-                    });
-                  },
-                  icon: isVisible
-                      ? Icon(Icons.visibility)
-                      : Icon(Icons.visibility_off),
-                ),
                 controller: passwordController,
+                obscureText: true,
+              ),
+              SizedBox(height: 24),
+              SizedBox(
+                width: double.infinity,
+                height: 48,
+                child: ElevatedButton(onPressed: () {}, child: Text("Sign In")),
+              ),
+              SizedBox(height: 32),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    "Don’t have an account ?",
+                    style: TextStyle(
+                      color: Color(0xFF141414),
+                      fontSize: 14,
+                      fontWeight: FontWeight(400),
+                    ),
+                  ),
+                  SizedBox(width: 8),
+                  InkWell(
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (BuildContext context) {
+                            return RegisterScreen();
+                          },
+                        ),
+                      );
+                    },
+                    child: Text(
+                      "Sign Up",
+                      style: TextStyle(
+                        color: Theme.of(context).primaryColor,
+                        fontSize: 14,
+                        fontWeight: FontWeight(400),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),

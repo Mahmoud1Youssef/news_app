@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-class CustomTextFormField extends StatelessWidget {
+class CustomTextFormField extends StatefulWidget {
   const CustomTextFormField({
     super.key,
     required this.title,
@@ -9,6 +9,7 @@ class CustomTextFormField extends StatelessWidget {
     this.maxLines = 1,
     this.suffix,
     this.validator,
+    this.obscureText = false,
   });
 
   final String title;
@@ -17,6 +18,14 @@ class CustomTextFormField extends StatelessWidget {
   final Widget? suffix;
   final Function(String?)? validator;
   final TextEditingController controller;
+  final bool obscureText;
+
+  @override
+  State<CustomTextFormField> createState() => _CustomTextFormFieldState();
+}
+
+class _CustomTextFormFieldState extends State<CustomTextFormField> {
+  bool _isVisible = false;
 
   @override
   Widget build(BuildContext context) {
@@ -24,17 +33,32 @@ class CustomTextFormField extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
 
       children: [
-        Text(title, style: Theme.of(context).textTheme.titleMedium),
+        Text(widget.title, style: Theme.of(context).textTheme.titleMedium),
         SizedBox(height: 8),
         TextFormField(
-          controller: controller,
+          controller: widget.controller,
           cursorColor: Color(0xFFC53030),
           style: Theme.of(context).textTheme.labelMedium,
-          maxLines: maxLines,
-          validator: validator != null
-              ? (String? value) => validator!(value)
+          maxLines: widget.maxLines,
+          validator: widget.validator != null
+              ? (String? value) => widget.validator!(value)
               : null,
-          decoration: InputDecoration(hintText: hint, suffix: suffix),
+          obscureText: widget.obscureText && !_isVisible,
+          decoration: InputDecoration(
+            hintText: widget.hint,
+            suffixIcon: widget.obscureText
+                ? IconButton(
+                    onPressed: () {
+                      setState(() {
+                        _isVisible = !_isVisible;
+                      });
+                    },
+                    icon: _isVisible
+                        ? Icon(Icons.visibility)
+                        : Icon(Icons.visibility_off),
+                  )
+                : null,
+          ),
         ),
       ],
     );
