@@ -7,6 +7,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   await PreferencesManager().init();
+
   runApp(const MyApp());
 }
 

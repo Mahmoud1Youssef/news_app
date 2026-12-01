@@ -113,7 +113,7 @@ class OnboardingScreen extends StatelessWidget {
                         );
                       },
                 ),
-                SizedBox(height: 180),
+                SizedBox(height: 150),
                 Consumer<OnboardingController>(
                   builder:
                       (
